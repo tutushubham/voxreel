@@ -1,11 +1,14 @@
 # Voice settings
 
-Waiting for the author to choose. Until then, use version 2.
+The author chose version 2 on 25 December 2026. `pipeline/1-narrate.py` uses it by default.
 
-| Version | cfg_weight | exaggeration | temperature | Aim |
-| --- | --- | --- | --- | --- |
-| 1 | 0.3 | 0.4 | 0.8 | Same as the first sample |
-| 2 | 0.5 | 0.35 | 0.55 | Clearer and steadier |
-| 3 | 0.05 | 0.4 | 0.6 | Lighter accent, slower |
+| Setting | Value |
+| --- | --- |
+| cfg_weight | 0.5 (0 crashes Chatterbox) |
+| exaggeration | 0.35 |
+| temperature | 0.55 |
+| takes | up to 3 for each scene, until a listener hears every word right |
 
-`cfg_weight` of 0 crashes Chatterbox. Listen for "files": versions 1 and 2 can sound like "fires".
+If a word keeps coming out wrong, add a spelling that sounds right to
+`pipeline/respellings.json`. Example: "files" is spoken from "fyles". Captions
+still show the real word.
