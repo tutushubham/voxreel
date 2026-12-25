@@ -25,6 +25,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import { FPS } from "./video-format";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -416,7 +417,7 @@ async function runHyperframes(outDir: string, outputMp4: string): Promise<void> 
   const args = [
     "hyperframes", "render", outDir,
     "--output", outputMp4,
-    "--fps", "30",
+    "--fps", String(FPS),
     "--quality", "high",
     "--format", "mp4",
   ];
@@ -497,7 +498,11 @@ async function main() {
     const s = manifest.scenes[i];
     const src = path.join(outDir, "scenes", s.file);
     const dst = path.join(compositeScenesDir, s.file);
-    const narrDur = narrationScenes[i]?.duration ?? s.duration_s;
+    const cur = narrationScenes[i];
+    const next = narrationScenes[i + 1];
+    // Hold until the NEXT scene's narration starts, so the pause between scenes
+    // is covered and later pictures don't run ahead of the voice.
+    const narrDur = cur ? (next ? next.start - cur.start : cur.duration) : s.duration_s;
     const padSecs = Math.max(0, narrDur - s.duration_s);
     const doPad = padSecs > 0.05;
     const finalDur = doPad ? narrDur : s.duration_s;

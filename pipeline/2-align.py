@@ -14,6 +14,8 @@ import argparse
 import json
 from pathlib import Path
 
+from caption_words import use_script_words
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -44,6 +46,8 @@ def main():
     ap.add_argument("concept", help="concept slug, e.g. broken-window")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--model", default="small.en")
+    ap.add_argument("--align-model", default="facebook/wav2vec2-base-960h", dest="align_model",
+                    help="Hugging Face model that times each word (English)")
     args = ap.parse_args()
 
     out_dir = ROOT / "out" / args.concept
@@ -65,7 +69,8 @@ def main():
         audio = whisperx.load_audio(str(wav))
         result = model.transcribe(audio, batch_size=8)
         align_model, metadata = whisperx.load_align_model(
-            language_code=result["language"], device=args.device
+            language_code=result["language"], device=args.device,
+            model_name=args.align_model if result["language"] == "en" else None,
         )
         aligned = whisperx.align(
             result["segments"], align_model, metadata, audio, args.device,
@@ -79,6 +84,7 @@ def main():
                     "end": w.get("end"),
                 })
         print(f"[align] aligned {len(words)} words")
+        words = use_script_words(" ".join(s["text"] for s in scenes), words)
     except ImportError:
         print("[align] WhisperX not installed — using Stage-1 scene timings only.")
     except Exception as e:

@@ -4,7 +4,8 @@
  * Checks:
  *   - File exists, > 100 KB
  *   - Codec: h264 + aac
- *   - Resolution: 1080x1920
+ *   - Resolution: 1080x1920 (1920x1080 for youtube-longform)
+ *   - Frame rate: 60fps, or REEL_FPS
  *   - Duration: > 5s, matches expected (within 1s)
  *   - Audio levels: mean volume between -30dB and -8dB
  *
@@ -16,6 +17,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import matter from "gray-matter";
+import { FPS, frameSize } from "./video-format";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -45,6 +48,8 @@ async function main() {
   const reelPath = path.join(ROOT, "out", slug, "reel.mp4");
   const reportPath = path.join(ROOT, "out", slug, "quality-report.json");
   const checks: Check[] = [];
+  const script = matter(await fs.readFile(path.join(ROOT, "scripts", `${slug}.md`), "utf8"));
+  const size = frameSize(script.data.format as string | undefined);
 
   // 1. File exists + size
   if (!(await exists(reelPath))) {
@@ -68,8 +73,17 @@ async function main() {
     });
     checks.push({
       name: "resolution",
-      pass: w === 1080 && h === 1920,
+      pass: w === size.width && h === size.height,
       detail: `${w}x${h}`,
+    });
+
+    // Frame rate, as a fraction such as "60/1"
+    const [num, den] = ffprobe(reelPath, ["-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "default=noprint_wrappers=1:nokey=1"]).split("/").map(Number);
+    const fps = num / (den || 1);
+    checks.push({
+      name: "frame-rate",
+      pass: Math.abs(fps - FPS) < 0.1,
+      detail: `${fps.toFixed(2)} fps`,
     });
 
     // 3. Audio codec
