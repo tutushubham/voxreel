@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Night terminal</title>
+<script src="assets/gsap.min.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}.beat{position:absolute;inset:0}
+@font-face{font-family:Dep;src:url(assets/dep.woff2)}@font-face{font-family:JB;src:url(assets/jetbrains-mono-latin-400-normal.woff2);font-weight:400}@font-face{font-family:JB;src:url(assets/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+#root{background:#10212b;color:#e6efe9;font-family:JB}
+.win{position:absolute;left:60px;width:960px;background:#172e3a;border:4px solid #2c4c5b}
+.bar{height:72px;border-bottom:4px solid #2c4c5b;display:flex;align-items:center;padding:0 28px;font:36px Dep;color:#8fb0b8;justify-content:space-between}
+.code{padding:26px 28px;font-size:34px;line-height:58px;white-space:pre}.add{background:#1d4a45;margin:0 -28px;padding:0 28px}
+.note{position:absolute;left:120px;width:840px;background:#ff6a45;color:#10212b;padding:26px 32px;font:700 38px/50px JB}
+.note small{display:block;font:30px Dep;margin-bottom:6px}
+.big{position:absolute;left:60px;right:60px;font:118px/124px Dep;letter-spacing:-3px}.hot{color:#ff6a45}</style></head><body>
+<div id="root" data-composition-id="a" data-start="0" data-duration="6" data-fps="60" data-width="1080" data-height="1920">
+<div class="beat" id="b1"><div class="win" id="w" style="top:250px;height:640px"><div class="bar"><span>pull request</span><span id="st">reviewing</span></div><div class="code"><span id="ln">  fun loadTrip(id: String) {
+</span><div class="add">+   val trip = cache[id]</div><div class="add">+   if (trip != null) show(trip)</div><div class="add">+   else fetchTrip(id)</div>  }</div></div>
+<div class="note" id="n1" style="top:660px"><small>ai reviewer</small>BLOCKED: possible issue here</div>
+<div class="big" id="h1" style="top:1010px">One wrong<br>block.</div><div class="big hot" id="h2" style="top:1290px">Nobody reads<br>it again.</div></div>
+<div class="beat" id="b2"><div id="stack"></div><div class="big" id="h3" style="top:1130px"><span class="hot">7.2</span> findings<br>per pull<br>request</div></div>
+<div class="beat" id="b3"><div class="big hot" id="num" style="top:330px;font-size:560px;line-height:520px;letter-spacing:-30px">0</div><div class="big" id="h4" style="top:930px;font-size:92px;line-height:104px">critical findings<br>resolved.</div><div class="big" id="h5" style="top:1200px;font-size:92px;line-height:104px">Merges it was<br>allowed to block:</div><div class="big hot" id="h6" style="top:1420px;font-size:110px">0</div></div>
+</div><script>const tl=gsap.timeline({paused:true});
+const S=document.getElementById('stack');['unused import','rename this','add a test','missing doc','long function','magic number','naming'].forEach((t,i)=>{const d=document.createElement('div');d.className='note';d.style.top=(230+i*118)+'px';d.style.left=(60+(i*53)%130)+'px';d.style.padding='22px 32px';d.textContent=t;S.appendChild(d)});
+tl.set(['#b2','#b3'],{autoAlpha:0},0).from('#w',{y:60,duration:.35,ease:'power3.out'},0)
+.from('#n1',{scale:1.5,autoAlpha:0,duration:.22,ease:'power4.in'},.35).to('#b1',{x:14,duration:.05,yoyo:true,repeat:3},.57).set('#st',{textContent:'blocked',color:'#ff6a45'},.57)
+.from('#h1',{autoAlpha:0,x:-60,duration:.25,ease:'power3.out'},.7).to('#n1',{opacity:.28,duration:.4},1.25).from('#h2',{autoAlpha:0,x:-60,duration:.25,ease:'power3.out'},1.2)
+.set('#b1',{autoAlpha:0},2.1).set('#b2',{autoAlpha:1},2.1).from('#stack .note',{y:-420,autoAlpha:0,duration:.28,stagger:.1,ease:'power3.out'},2.1).from('#h3',{autoAlpha:0,y:50,duration:.3},2.35)
+.to('#stack .note',{x:1150,duration:.35,stagger:.03,ease:'power3.in'},3.65).set('#b2',{autoAlpha:0},4.15).set('#b3',{autoAlpha:1},4.15);
+const o={v:0};tl.to(o,{v:47,duration:.7,ease:'power2.out',onUpdate:()=>{document.getElementById('num').textContent=Math.round(o.v)}},4.15).from('#h4',{autoAlpha:0,y:40,duration:.25},4.5).from('#h5',{autoAlpha:0,y:40,duration:.25},4.95).from('#h6',{autoAlpha:0,scale:2,transformOrigin:'0 50%',duration:.2,ease:'power4.in'},5.2);
+tl.set({},{},6);window.__timelines=window.__timelines||{};window.__timelines["a"]=tl;</script></body></html>
