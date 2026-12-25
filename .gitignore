@@ -27,4 +27,12 @@ voices/*.mp3
 
 # os
 .DS_Store
-.claude/
+.claude/*
+!.claude/agents/
+!.claude/skills/
+
+# reels in progress (articles may be unpublished)
+reels/
+
+# saved looks include their own fonts and textures
+!crew/looks/*/assets/

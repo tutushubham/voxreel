@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Loud poster</title>
+<script src="assets/gsap.min.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}.beat{position:absolute;inset:0}
+@font-face{font-family:Ant;src:url(assets/anton.woff2)}@font-face{font-family:Arc;src:url(assets/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+#root{background:#f0b429;color:#17140f;font-family:Ant;text-transform:uppercase}
+.w{position:absolute;left:54px;white-space:nowrap;transform-origin:0 0;line-height:1}.lab{position:absolute;left:60px;right:60px;font:800 58px/66px Arc;text-transform:none;letter-spacing:-1px}
+.mask{position:absolute;left:0;right:0;overflow:hidden}</style></head><body>
+<div id="root" data-composition-id="c" data-start="0" data-duration="6" data-fps="60" data-width="1080" data-height="1920">
+<div class="beat" id="b1"><div class="w" id="w1" style="top:190px;font-size:430px">One</div><div class="w" id="w2" style="top:610px;font-size:372px">wrong</div><div id="slab" style="position:absolute;left:0;right:0;top:1030px;height:440px;background:#17140f"></div><div class="w" id="w3" style="top:1045px;font-size:392px;color:#f0b429">block</div></div>
+<div class="beat" id="b1b" style="background:#17140f;color:#f0b429"><div class="w l" style="top:230px;font-size:290px">Nobody</div><div class="w l" style="top:580px;font-size:352px">reads</div><div class="w l" style="top:985px;font-size:290px">it again</div></div>
+<div class="beat" id="b2" style="background:#c8452d;color:#fbf3df"><div class="w" id="s1" style="top:200px;font-size:760px;letter-spacing:-20px">7.2</div><div class="lab" id="l1" style="top:1080px;font-size:96px;line-height:100px">findings per pull request</div><div id="rows" style="position:absolute;left:60px;top:1330px"></div></div>
+<div class="beat" id="b3" style="background:#f0b429"><div class="w" id="n" style="top:170px;font-size:960px;letter-spacing:-20px;left:40px">47</div><div class="lab" id="l2" style="top:1190px;font-size:90px;line-height:94px">critical findings resolved</div><div class="lab" id="l3" style="top:1400px;font-size:58px"><span style="background:#17140f;color:#f0b429;padding:6px 18px">without blocking a single merge</span></div></div>
+</div><script>const tl=gsap.timeline({paused:true});
+const R=document.getElementById('rows');for(let i=0;i<8;i++)R.insertAdjacentHTML('beforeend',`<i class="tk" style="display:inline-block;width:${i==7?18:92}px;height:120px;margin-right:22px;background:#fbf3df"></i>`);
+const X='expo.out';
+tl.set(['#b1b','#b2','#b3'],{autoAlpha:0},0).from('#w1',{scaleY:.1,duration:.3,ease:X},0).from('#w2',{x:1100,duration:.3,ease:X},.3).from('#slab',{scaleX:0,transformOrigin:'0 0',duration:.2,ease:'expo.in'},.55).from('#w3',{scaleY:3,autoAlpha:0,duration:.18,ease:'expo.in'},.62).to('#b1',{y:18,duration:.05,yoyo:true,repeat:3},.8)
+.set('#b1b',{autoAlpha:1},1.2).from('.l',{x:i=>i%2?-1100:1100,duration:.3,stagger:.12,ease:X},1.2).to('.l',{scaleX:.02,duration:.3,ease:'expo.in',stagger:.04},1.95)
+.set('#b2',{autoAlpha:1},2.35).from('#s1',{scaleY:.05,duration:.4,ease:X},2.35).from('#l1',{y:60,autoAlpha:0,duration:.25},2.6).from('.tk',{scaleY:0,transformOrigin:'0 100%',duration:.25,stagger:.07,ease:X},2.75)
+.set('#b3',{autoAlpha:1},4.1).from('#n',{y:-1300,duration:.35,ease:'expo.in'},4.1).to('#b3',{y:20,duration:.05,yoyo:true,repeat:3},4.45).fromTo('#n',{scaleY:.82},{scaleY:1,duration:.3,ease:'back.out(3)'},4.45).from('#l2',{x:-900,duration:.3,ease:X},4.7).from('#l3',{x:-1000,duration:.3,ease:X},5.05);
+tl.set({},{},6);window.__timelines=window.__timelines||{};window.__timelines["c"]=tl;</script></body></html>

@@ -1,0 +1,34 @@
+---
+name: make-reel
+description: Turn one article into a finished vertical reel with the film crew. Use when asked to make, continue or redo a reel.
+---
+
+# Make a reel
+
+Each role is an agent in `.claude/agents/`. Run the roles on one line at the
+same time. Finish a line before starting the next.
+
+1. Create `reels/<nn-slug>/`. Read `crew/lessons.md`.
+2. **Plan:** fact-checker + trend-researcher, then director, then producer
+3. **Write:** hook-writer + scriptwriter, then audience-critic explains the script back without the article. Fix every gap before recording the voice
+4. **Stop. The author approves the script.** Animate nothing before that.
+5. **Design:** voice-artist + art-director, then storyboard-artist, then cinematographer
+6. **Make:** animator + sound-designer + caption-designer (+ 3d-artist if needed), then editor
+7. **Check:** quality-checker + audience-critic. Send each problem to the role that can fix it.
+8. **Stop. The author approves the reel.** Post nothing before that.
+9. **Learn:** efficiency-coach
+
+After every role finishes, log what it used:
+
+```bash
+python3 crew/log.py add <reel> <role> --tokens N --tools N --seconds N --redos N --score N
+```
+
+Take tokens, tool calls and time from the agent's own usage report. If a number
+is missing, leave it out. Never estimate one.
+
+Compare with the last reel:
+
+```bash
+python3 crew/log.py report <reel> --against <last-reel>
+```

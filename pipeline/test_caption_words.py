@@ -1,4 +1,4 @@
-from caption_words import use_script_words
+from caption_words import fill_gaps, use_script_words
 
 
 def w(word, start, end):
@@ -22,3 +22,8 @@ def test_missed_words_have_no_time_yet():
 
 def test_nothing_heard():
     assert use_script_words("a b", []) == []
+
+
+def test_untimed_words_share_the_gap():
+    words = [w("Step", 0, 1), w("one,", None, None), w("a", None, None), w("gate", 3, 4)]
+    assert fill_gaps(words) == [w("Step", 0, 1), w("one,", 1, 2), w("a", 2, 3), w("gate", 3, 4)]

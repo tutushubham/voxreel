@@ -20,7 +20,11 @@ import frontmatter
 import numpy as np
 import soundfile as sf
 import torch
+import torchaudio
 from chatterbox.tts import ChatterboxTTS
+from faster_whisper import WhisperModel
+
+from spoken_words import heard_wrong, respell
 
 ROOT = Path(__file__).resolve().parent.parent
 GAP_SECONDS = 0.4
@@ -58,6 +62,25 @@ def trim_silence(wav: np.ndarray, sr: int) -> np.ndarray:
     return wav[start:end]
 
 
+def best_take(model, listener, text: str, voice_ref: str, args) -> tuple[np.ndarray, list[str]]:
+    """Speak the text until a listener hears every word right, or takes run out."""
+    best: tuple[np.ndarray, list[str]] | None = None
+    for take in range(1, args.takes + 1):
+        torch.manual_seed(take)
+        wav = model.generate(respell(text), audio_prompt_path=voice_ref, cfg_weight=args.cfg_weight,
+                             exaggeration=args.exaggeration, temperature=args.temperature)
+        wav = wav.detach().cpu().numpy().squeeze().astype(np.float32)
+        audio = torchaudio.functional.resample(torch.from_numpy(wav), model.sr, 16000).numpy()
+        segments, _ = listener.transcribe(audio, language="en")
+        wrong = heard_wrong(text, " ".join(s.text for s in segments))
+        print(f"    take {take}: {'all words clear' if not wrong else 'unclear: ' + ', '.join(wrong)}")
+        if best is None or len(wrong) < len(best[1]):
+            best = (wav, wrong)
+        if not wrong:
+            break
+    return best
+
+
 def split_scenes(body: str) -> list[dict]:
     """Split markdown body on `# Scene N` headers, return [{id, title, text}]."""
     pattern = re.compile(r"^#\s+Scene\s+(\d+)\s*[·\-:]?\s*(.*?)$", re.MULTILINE)
@@ -78,10 +101,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script", help="path to scripts/<concept>.md")
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda", "mps"])
-    ap.add_argument("--cfg-weight", type=float, default=0.3, dest="cfg_weight",
-                    help="Chatterbox pace: lower = slower, more measured (default 0.3)")
-    ap.add_argument("--exaggeration", type=float, default=0.4,
-                    help="emotional intensity (default 0.4)")
+    ap.add_argument("--cfg-weight", type=float, default=0.5, dest="cfg_weight",
+                    help="how closely to follow the reference voice (default 0.5; 0 crashes)")
+    ap.add_argument("--exaggeration", type=float, default=0.35,
+                    help="emotional intensity (default 0.35)")
+    ap.add_argument("--temperature", type=float, default=0.55,
+                    help="lower = steadier, more even speech (default 0.55)")
+    ap.add_argument("--takes", type=int, default=3,
+                    help="record a scene up to this many times if words come out wrong (default 3)")
     args = ap.parse_args()
 
     script_path = Path(args.script)
@@ -112,6 +139,8 @@ def main():
     model = ChatterboxTTS.from_pretrained(device=args.device)
     sr = model.sr  # 24000
 
+    listener = WhisperModel("small.en", device="cpu", compute_type="int8")
+
     print(f"[narrate] generating {len(scenes)} scenes with cloned voice…")
     chunks: list[np.ndarray] = []
     scenes_meta: list[dict] = []
@@ -120,10 +149,9 @@ def main():
 
     for scene in scenes:
         print(f"  · {scene['id']} ({scene['title']}): {scene['text'][:60]}…")
-        wav = model.generate(scene["text"], audio_prompt_path=str(voice_ref),
-                             cfg_weight=args.cfg_weight, exaggeration=args.exaggeration)
-        if isinstance(wav, torch.Tensor):
-            wav = wav.detach().cpu().numpy().squeeze().astype(np.float32)
+        wav, wrong = best_take(model, listener, scene["text"], str(voice_ref), args)
+        if wrong:
+            print(f"    still unclear after {args.takes} takes: {', '.join(wrong)}")
         raw_duration = len(wav) / sr
         wav = trim_silence(wav, sr)
         duration = len(wav) / sr
