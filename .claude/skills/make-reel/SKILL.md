@@ -10,7 +10,7 @@ same time. Finish a line before starting the next.
 
 1. Create `reels/<nn-slug>/`. Read `crew/lessons.md`.
 2. **Plan:** fact-checker + trend-researcher, then director, then producer
-3. **Write:** hook-writer + scriptwriter, then audience-critic on the script
+3. **Write:** hook-writer + scriptwriter, then audience-critic explains the script back without the article. Fix every gap before recording the voice
 4. **Stop. The author approves the script.** Animate nothing before that.
 5. **Design:** voice-artist + art-director, then storyboard-artist, then cinematographer
 6. **Make:** animator + sound-designer + caption-designer (+ 3d-artist if needed), then editor

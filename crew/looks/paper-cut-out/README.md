@@ -12,3 +12,8 @@ timeline at `window.__timelines.reel`.
 - Leave the bottom of the frame quiet, because apps cover it with buttons.
 - Set starting poses straight away as well as on the timeline, or the first frame is wrong.
 - Moving, scaling and turning one part together needs `smoothOrigin: false`, or it drifts.
+
+`kit.js` adds explainer parts: numbered step tags, cards, arrows, icons, and
+ways to make them appear on a spoken word. Load it after `art.js`. It needs
+`window.TIMING`, made from the aligned words. Sounds asked for with `snd()` are
+listed in `window.CUES`, so the sound follows the picture.

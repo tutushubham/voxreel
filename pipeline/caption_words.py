@@ -38,3 +38,23 @@ def use_script_words(script_text: str, heard: list[dict]) -> list[dict]:
                 start, end = lo + step * i, lo + step * (i + 1)
             out.append({"word": script[a0 + i], "start": start, "end": end})
     return out
+
+
+def fill_gaps(words: list[dict]) -> list[dict]:
+    """Give words with no time (often spoken numbers) a share of the gap around them."""
+    out = [dict(w) for w in words]
+    i = 0
+    while i < len(out):
+        if out[i]["start"] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(out) and out[j]["start"] is None:
+            j += 1
+        lo = out[i - 1]["end"] if i else 0.0
+        hi = out[j]["start"] if j < len(out) else lo + 0.3 * (j - i)
+        step = max(hi - lo, 0.0) / (j - i)
+        for k in range(i, j):
+            out[k].update(start=round(lo + step * (k - i), 3), end=round(lo + step * (k - i + 1), 3))
+        i = j
+    return out
