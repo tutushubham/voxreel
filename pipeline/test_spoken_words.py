@@ -15,3 +15,7 @@ def test_extra_word_is_reported():
 
 def test_respell_only_changes_whole_words():
     assert respell("AI said AIM", {"AI": "A.I."}) == "A.I. said AIM"
+
+
+def test_british_spelling_is_not_a_mistake():
+    assert heard_wrong("The full licence.", "The full license.") == []

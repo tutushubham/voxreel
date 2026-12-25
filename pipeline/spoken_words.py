@@ -33,9 +33,14 @@ def _number(match: re.Match) -> str:
     return match.group()
 
 
+# British and American spellings sound the same, so a listener may write either.
+_SAME_SOUND = {"licence": "license", "colour": "color", "grey": "gray", "centre": "center"}
+
+
 def _words(text: str) -> list[str]:
     text = re.sub(r"\d+", _number, text.lower()).replace("’", "'").replace("-", " ")
-    return re.sub(r"[^a-z0-9' ]", " ", text).replace("'", "").split()
+    words = re.sub(r"[^a-z0-9' ]", " ", text).replace("'", "").split()
+    return [_SAME_SOUND.get(w, w) for w in words]
 
 
 def heard_wrong(script: str, heard: str) -> list[str]:

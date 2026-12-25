@@ -1,5 +1,8 @@
 # Rules for every role
 
+**Every reel is a complete explanation that stands on its own.** It is a tutorial or
+walkthrough, never a summary, teaser or advert for the article.
+
 1. Work only in `reels/<reel>/`. Read only the files your sheet lists.
 2. **Facts come from `facts.md`.** If it isn't there, don't say it.
 3. **Creative choices need a reason.** Use `evidence.md`, or say it is your own taste.
