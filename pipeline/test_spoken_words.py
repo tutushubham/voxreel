@@ -19,3 +19,7 @@ def test_respell_only_changes_whole_words():
 
 def test_british_spelling_is_not_a_mistake():
     assert heard_wrong("The full licence.", "The full license.") == []
+
+
+def test_numbers_written_as_digits_are_not_mistakes():
+    assert heard_wrong("Fifty percent over? Seven hundred words.", "50% over? 700 words.") == []

@@ -30,6 +30,8 @@ def _number(match: re.Match) -> str:
         return _ONES[n]
     if n < 100:
         return _TENS[n // 10] + (" " + _ONES[n % 10] if n % 10 else "")
+    if n % 100 == 0 and n < 1000:
+        return _ONES[n // 100] + " hundred"
     return match.group()
 
 
@@ -38,7 +40,7 @@ _SAME_SOUND = {"licence": "license", "colour": "color", "grey": "gray", "centre"
 
 
 def _words(text: str) -> list[str]:
-    text = re.sub(r"\d+", _number, text.lower()).replace("’", "'").replace("-", " ")
+    text = re.sub(r"\d+", _number, text.lower().replace("%", " percent")).replace("’", "'").replace("-", " ")
     words = re.sub(r"[^a-z0-9' ]", " ", text).replace("'", "").split()
     return [_SAME_SOUND.get(w, w) for w in words]
 
