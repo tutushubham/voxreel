@@ -10,6 +10,9 @@ from pathlib import Path
 
 REELS = Path(__file__).resolve().parent.parent / "reels"
 USED = ("tokens", "tools", "seconds", "redos")
+BOTS = ("power-hour-director", "content-researcher", "viral-trend-bot", "short-form-director",
+        "scripting-bot", "reels-editor", "media-editor", "social-media-manager",
+        "carousel-maker", "coach-assistant")
 
 
 def add(reel: str, role: str, numbers: dict, root: Path = REELS) -> None:
@@ -32,6 +35,24 @@ def totals(reel: str, root: Path = REELS) -> dict[str, dict]:
         if "score" in entry:
             role["score"] = entry["score"]
     return roles
+
+
+def credits(reel: str, root: Path = REELS) -> tuple[str, list[str]]:
+    """What each bot made, and the bots with neither work nor a reason to skip."""
+    log = root / reel / "log.jsonl"
+    entries = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+    lines, missing = [], []
+    for bot in BOTS:
+        made = [e["made"] for e in entries if e["role"] == bot and e.get("made")]
+        skipped = [e["skipped"] for e in entries if e["role"] == bot and e.get("skipped")]
+        if made:
+            lines.append(f"- {bot}: made {', '.join(dict.fromkeys(made))}")
+        elif skipped:
+            lines.append(f"- {bot}: not needed, {skipped[-1]}")
+        else:
+            lines.append(f"- {bot}: DID NOT RUN")
+            missing.append(bot)
+    return "\n".join(lines), missing
 
 
 def _sum(roles: dict[str, dict], key: str):
@@ -80,12 +101,22 @@ def main() -> None:
     for key in USED:
         a.add_argument(f"--{key}", type=int)
     a.add_argument("--score", type=float)
+    outcome = a.add_mutually_exclusive_group()
+    outcome.add_argument("--made", help="the files this bot made")
+    outcome.add_argument("--skipped", help="why this bot was not needed")
     r = sub.add_parser("report")
     r.add_argument("reel")
     r.add_argument("--against")
+    c = sub.add_parser("credits")
+    c.add_argument("reel")
     args = ap.parse_args()
     if args.command == "add":
-        add(args.reel, args.role, {k: getattr(args, k) for k in (*USED, "score")})
+        add(args.reel, args.role, {k: getattr(args, k) for k in (*USED, "score", "made", "skipped")})
+    elif args.command == "credits":
+        text, missing = credits(args.reel)
+        print(text)
+        if missing:
+            raise SystemExit(f"{len(missing)} of {len(BOTS)} bots have not done their job.")
     else:
         print(report(args.reel, args.against))
 

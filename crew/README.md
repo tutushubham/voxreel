@@ -37,4 +37,5 @@ in `.claude/agents/`, and one scorecard.
 - `templates/author-profile.md`: how the author talks and what is off limits. Fill in a copy at `instagram/voice.md`, which stays private
 - `log.py`: records and compares what each role used
 
-To make a reel, ask Claude to use the `make-reel` skill.
+To make a reel, ask Claude to use the `creative-team` skill. Ten bots lead the roles above, and
+the skill lists which bot does what. `make-reel` runs the same roles one by one.
