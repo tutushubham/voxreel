@@ -48,7 +48,7 @@ python3 crew/log.py credits <reel>
 ```
 
 `credits` lists all ten bots and exits with an error if one has neither worked nor a reason.
-Show that list to the author with the finished reel. Take the numbers from each agent's own
+Run it after step 8, and show the author the list. Take the numbers from each agent's own
 usage report. Never estimate one.
 
 ## Always
