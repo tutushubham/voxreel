@@ -13,6 +13,7 @@ whether the next reel proved it.
 | Reel 1 video | Tell a story: a person, a problem that gets worse, a turning point and a payoff. The author rejected a script that read like a list of points | Fewer script remakes | Not enough on its own: the author also wanted the whole article explained |
 | Reel 1 video | Swap a word when the voice keeps blurring it ("advise" became "suggest") instead of recording more takes | Less recording time | Yes: clear on the first take, after 3 takes each on two earlier tries |
 | Reel 1 video | Check stills from the finished video as well as the preview | Catches drawings that drift | Yes: found one that the first stills missed |
-| Reel 1 explainer | List every key idea first (coverage.md), then check the script against it | Nothing important is missing | Waiting for the author |
+| Reel 1 explainer | List every key idea first (coverage.md), then check the script against it | Nothing important is missing | Yes: the author accepted the full explanation |
 | Reel 1 explainer | The critic explains the script back without the article, before the voice is recorded. This time it ran after, so 6 of 14 pieces were recorded again | No repeat recording | Found 6 unclear lines. The timing is not yet tested |
 | Reel 1 explainer | Record at most two pieces of voice at once. Three ran out of memory | No lost recordings | Yes: no more crashes with two |
+| Reel 1 explainer | Open on the most surprising true moment, keep one question open until late, and make each part fix a problem the last one left. The author said the hook and script could have been more interesting | A script the author enjoys, first time | Waiting for the author |
