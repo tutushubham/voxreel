@@ -1,6 +1,6 @@
 # The film crew
 
-Eighteen roles make each reel. Every role has one job, one instruction sheet
+Nineteen roles make each reel. Every role has one job, one instruction sheet
 in `.claude/agents/`, and one scorecard.
 
 | Group | Role | What it does |
@@ -20,6 +20,7 @@ in `.claude/agents/`, and one scorecard.
 | Make | Caption designer | Places and styles the captions. |
 | Make | Sound designer | Adds music and sound effects. |
 | Make | Editor | Joins everything into the finished reel. |
+| Share | Post writer | Writes the caption, cover words, hashtags and description. |
 | Check | Quality checker | Checks the finished file for mistakes. |
 | Check | Audience critic | Judges the script or reel as three real viewers would. Has not seen the plans. |
 | Check | Efficiency coach | Turns one reel's numbers into at most three improvements for the next. |
@@ -28,9 +29,12 @@ in `.claude/agents/`, and one scorecard.
 
 - `RULES.md`: the rules every role follows
 - `evidence.md`: what web research has shown so far, so nobody searches twice
+- `posting.md`: what we know about captions, hashtags and AI labels
 - `lessons.md`: what each reel taught us
 - `voice.md`: the voice settings in use
 - `looks/`: visual styles to start from
+- `check_script.py`: checks a script's length, opening and wording before recording
+- `tools/instagram/`: borrowed writing tools, and where they came from
 - `log.py`: records and compares what each role used
 
 To make a reel, ask Claude to use the `make-reel` skill.
