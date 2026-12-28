@@ -24,6 +24,16 @@ bring the author a few clear things to approve. You don't do the bots' work your
 Each bot leads some of the crew's role sheets, so nothing is done twice. The **audience critic**
 always runs as its own agent, because it must not see the plans.
 
+## Which page
+
+Every reel names its page in brief.md. The author decided this on 28 December 2026:
+
+- **Tech page (new, not created yet):** the article reels. Full explanations of up to 2 min 55 s.
+- **@tutushubham:** travel, running and music only, from the author's own clips. Short, and in the style of
+  `instagram/page-style.md`. Make one only when the author asks and gives clips.
+
+Never put a tech reel on @tutushubham.
+
 ## Making a reel
 
 1. **Find:** Content Researcher + Viral Trend Bot
