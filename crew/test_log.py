@@ -39,3 +39,10 @@ def test_nobody_ran_before_the_log_exists(tmp_path):
 def test_every_bot_has_a_sheet():
     agents = Path(__file__).parent.parent / ".claude" / "agents"
     assert all((agents / f"{bot}.md").exists() for bot in BOTS)
+
+
+def test_report_says_when_a_run_has_no_token_count(tmp_path):
+    add("r1", "audience-critic", {"tokens": 100}, tmp_path)
+    assert "Tokens are missing" not in report("r1", root=tmp_path)
+    add("r1", "audience-critic", {"score": 8}, tmp_path)
+    assert "Tokens are missing for 1 run(s)" in report("r1", root=tmp_path)
