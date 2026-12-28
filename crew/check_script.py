@@ -12,8 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent / "tools" / "instagram"
-sys.path[:0] = [str(TOOLS / "ig-reel"), str(TOOLS / "ig-human")]
+SKILLS = Path(__file__).resolve().parent.parent / ".claude" / "skills"
+sys.path[:0] = [str(SKILLS / "ig-reel"), str(SKILLS / "ig-human")]
 from detect import check_slop  # noqa: E402
 from hookscore import DEALBREAKERS, words  # noqa: E402
 
@@ -63,7 +63,7 @@ def check(script: str) -> tuple[list[str], list[str]]:
     if HIDDEN.search(script):
         fix.append("There are invisible characters in the text. Retype the line they are in.")
 
-    lexicon = json.loads((TOOLS / "ig-human" / "slop.json").read_text(encoding="utf-8"))
+    lexicon = json.loads((SKILLS / "ig-human" / "slop.json").read_text(encoding="utf-8"))
     score, detail = check_slop(text, lexicon)
     if score < 100:
         notes.append(f"Overused phrases: {detail}.")

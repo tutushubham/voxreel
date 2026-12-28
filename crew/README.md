@@ -34,7 +34,7 @@ in `.claude/agents/`, and one scorecard.
 - `voice.md`: the voice settings in use
 - `looks/`: visual styles to start from
 - `check_script.py`: checks a script's length, opening and wording before recording
-- `tools/instagram/`: borrowed writing tools, and where they came from
+- `templates/author-profile.md`: how the author talks and what is off limits. Fill in a copy at `instagram/voice.md`, which stays private
 - `log.py`: records and compares what each role used
 
 To make a reel, ask Claude to use the `make-reel` skill.
