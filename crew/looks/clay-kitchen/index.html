@@ -1,0 +1,6 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Clay kitchen look</title><style>*{margin:0;box-sizing:border-box}@font-face{font-family:Ar;src:url(assets/archivo.woff2);font-weight:100 900}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}#gl,canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#wipe{position:absolute;left:50%;top:62%;width:2700px;height:2700px;border-radius:50%;display:none}
+#cap{position:absolute;left:70px;right:70px;top:236px;height:250px;text-align:center;text-wrap:balance;font:900 104px/112px Ar;letter-spacing:-4px;color:#3b1f14}#cap.sm{font-size:84px;line-height:94px}#cap span{display:inline-block;white-space:pre}#cap .hot{color:#c92f1b}#cap.dk .hot{color:#ffc64a}</style>
+<body><div id=root><div id=gl></div><div id=wipe></div><div id=cap></div></div><script type=importmap>{"imports":{"three":"./assets/three.module.js"}}</script>
+<script type=module>window.TIMING=await(await fetch('timings.json')).json();await document.fonts.load('900 40px Ar');await import('./film.js')</script></body></html>
