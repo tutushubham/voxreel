@@ -17,3 +17,5 @@ whether the next reel proved it.
 | Reel 1 explainer | The critic explains the script back without the article, before the voice is recorded. This time it ran after, so 6 of 14 pieces were recorded again | No repeat recording | Found 6 unclear lines. The timing is not yet tested |
 | Reel 1 explainer | Record at most two pieces of voice at once. Three ran out of memory | No lost recordings | Yes: no more crashes with two |
 | Reel 1 explainer | Open on the most surprising true moment, keep one question open until late, and make each part fix a problem the last one left. The author said the hook and script could have been more interesting | A script the author enjoys, first time | Waiting for the author |
+| Reel 2 video | Film in four parts at the same time and join them, because every frame depends only on its time | Faster filming | Yes: one 3D frame took about 0.4 s alone, and four parts ran side by side without a crash |
+| Reel 2 video | Take small stills of every scene on one sheet before filming, and fix cropped or hidden things there | No repeat filming | Found more than 20 framing problems before filming |
