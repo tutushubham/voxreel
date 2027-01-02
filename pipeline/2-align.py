@@ -14,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-from caption_words import use_script_words
+from caption_words import fill_gaps, use_script_words
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -84,7 +84,7 @@ def main():
                     "end": w.get("end"),
                 })
         print(f"[align] aligned {len(words)} words")
-        words = use_script_words(" ".join(s["text"] for s in scenes), words)
+        words = fill_gaps(use_script_words(" ".join(s["text"] for s in scenes), words))
     except ImportError:
         print("[align] WhisperX not installed — using Stage-1 scene timings only.")
     except Exception as e:
