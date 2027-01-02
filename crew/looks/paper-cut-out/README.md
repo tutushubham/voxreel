@@ -4,9 +4,7 @@
 stamps and sheets. Reuse the kit, but give each reel its own story, places,
 colours and characters.
 
-`shots.cjs` saves stills at chosen seconds, about 0.15 seconds each:
-`node shots.cjs x 0 1.5 3`. It needs a page named `index.html` with a GSAP
-timeline at `window.__timelines.reel`.
+`look.js` draws the shared shots with this kit. See [film/README.md](../../../film/README.md).
 
 - Characters move about 12 times a second, like stop motion. The camera moves at 60.
 - Leave the bottom of the frame quiet, because apps cover it with buttons.

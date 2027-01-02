@@ -1,5 +1,5 @@
 // Clay kit: little chefs, an inspector, cards and props, moved by simple keyframes.
-import * as T from 'three';import {RoundedBoxGeometry as RB} from './assets/RoundedBoxGeometry.js';
+import * as T from 'three';import {RoundedBoxGeometry as RB} from '/film/vendor/RoundedBoxGeometry.js';
 export {T};
 export const C={cream:'#fff4df',mint:'#5fb8a0',tom:'#e23d28',dark:'#3b1f14',steel:'#cfd6d4',wood:'#c9854a',blue:'#7fb6e6',peach:'#ff9d7a',lil:'#b79be8',must:'#f0b83a',green:'#3f9e5a',grey:'#b9b2a6',pink:'#f49ab0',night:'#26335c'};
 let q=5;export const rnd=()=>(q=q*16807%2147483647)/2147483647;
