@@ -30,6 +30,7 @@ in `.claude/agents/`, and one scorecard.
 - `RULES.md`: the rules every role follows
 - `evidence.md`: what web research has shown so far, so nobody searches twice
 - `posting.md`: what we know about captions, hashtags and AI labels
+- `../posting/`: posts a finished reel to Instagram and YouTube after the author's yes
 - `lessons.md`: what each reel taught us
 - `voice.md`: the voice settings in use
 - `looks/`: visual styles to start from

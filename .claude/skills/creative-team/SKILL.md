@@ -43,7 +43,8 @@ Never put a tech reel on @tutushubham.
 5. **Make:** Reels Editor
 6. **Package:** Media Editor + Social Media Manager. Carousel Maker too, if the researcher marked an idea for it
 7. **Stop. The author approves the reel, cover and caption.**
-8. **Learn:** Coach Assistant
+8. **Post:** you, with `posting/post.py`. Record the author's own words with `approve` first
+9. **Learn:** Coach Assistant
 
 The **Power Hour Director** runs once a week, before step 1, and decides what gets made.
 
@@ -58,7 +59,7 @@ python3 crew/log.py credits <reel>
 ```
 
 `credits` lists all ten bots and exits with an error if one has neither worked nor a reason.
-Run it after step 8, and show the author the list. Take the numbers from each agent's own
+Run it after step 9, and show the author the list. Take the numbers from each agent's own
 usage report. Never estimate one.
 
 ## Always
