@@ -5,8 +5,11 @@ description: Turn one article into a finished vertical reel with the film crew. 
 
 # Make a reel
 
-Each role is an agent in `.claude/agents/`. Run the roles on one line at the
-same time. Finish a line before starting the next.
+Read `crew/handoff.md` before handing out jobs. Each role has a sheet in `.claude/agents/`, and one
+bot can do several small roles in one run. Finish a line before starting the next.
+
+Measure each step as `metrics/README.md` says: a usage reading first thing in the reply that starts
+the step, and another first thing in a later reply once it is done.
 
 1. Create `reels/<nn-slug>/`. Read `crew/lessons.md`.
 2. **Plan:** fact-checker + trend-researcher, then director, then producer
@@ -19,8 +22,6 @@ same time. Finish a line before starting the next.
 8. **Package:** post-writer
 9. **Stop. The author approves the reel and its caption.** Post nothing before that.
 10. **Learn:** efficiency-coach
-
-Before and after every step, have the Scorekeeper take a usage reading, if `metrics/README.md` exists.
 
 After every role finishes, log what it used:
 
