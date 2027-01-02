@@ -1,5 +1,5 @@
 // Explainer kit: cards, arrows, icons, step tags and entrances, on top of art.js.
-const bg = c => `<rect x="-300" y="-300" width="1680" height="2520" fill="${c}"/>`;
+const bg = c => `<rect x="-600" y="-900" width="2280" height="3720" fill="${c}"/>`;
 const floor = (y, c, d) => g('', poly([[-200, y], [1280, y - 8], [1280, 2200], [-200, 2200]], c, 4) + poly([[-200, y + 40], [1280, y + 34], [1280, 2200], [-200, 2200]], d, 3), 'pc');
 const hills = (y, c, k = 60) => g('', poly([[-250, y + k], [60, y - k], [330, y + k * .4], [620, y - k * .8], [900, y + k * .5], [1330, y - k * .6], [1330, 2200], [-250, 2200]], c, 8), 'pc');
 const tx = (x, y, s, size, fill = C.dark, a = 'middle') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${a}">${s}</text>`;

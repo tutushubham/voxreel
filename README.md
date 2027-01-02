@@ -244,6 +244,11 @@ Schemas live in [`visual-primitives-manifest.json`](visual-primitives-manifest.j
 
 ---
 
+## Shared film parts
+
+`film/` turns an approved script and its voice into a finished vertical reel with one command.
+The scenes, captions, sound, cover and final checks are shared by every reel. See [film/README.md](film/README.md).
+
 ## Documentation
 
 The pipeline encodes opinions about craft. They are written down rather than

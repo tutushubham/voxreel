@@ -1,0 +1,27 @@
+{
+  "look": "clay-kitchen",
+  "character": { "kind": "person" },
+  "hot": ["burps", "alive", "net"],
+  "music": { "style": "marimba", "moods": { "3": "dark" } },
+  "cover": { "at": 0.5, "lines": ["YOUR BREAD", "IS FULL OF", "*BURPS*"] },
+  "shots": [
+    { "scene": 1, "type": "title", "text": "Full of burps", "on": "full of burps", "mood": "surprised" },
+    { "scene": 2, "type": "list", "title": "Yeast", "items": [
+      { "text": "Is alive", "on": "alive", "mark": "yes" },
+      { "text": "Eats sugar", "on": "eats sugar" },
+      { "text": "Lets out gas", "on": "lets out gas" }
+    ] },
+    { "scene": 3, "type": "talk", "lines": [
+      { "text": "Gas escapes...", "on": "gas escapes", "mood": "flat" },
+      { "text": "So why does it stay up?", "on": "why does", "mood": "surprised" }
+    ] },
+    { "scene": 4, "type": "flow", "steps": [
+      { "text": "Mix", "on": "mix" }, { "text": "Knead", "on": "knead" }, { "text": "Stretchy", "on": "stretchy" }, { "text": "Rest", "on": "rests" }
+    ] },
+    { "scene": 5, "type": "compare", "winner": "right", "on": "holds it",
+      "left": { "title": "No knead", "text": "Gas leaks out", "on": "No kneading" },
+      "right": { "title": "Knead", "text": "A net holds it", "on": "Kneading builds" } },
+    { "scene": 6, "type": "number", "value": "1", "label": "bubble in every hole", "on": "one trapped" },
+    { "scene": 6, "from": "Done", "type": "stamp", "card": "Bread", "text": "The oven sets the net", "stamp": "DONE", "on": "Done" }
+  ]
+}

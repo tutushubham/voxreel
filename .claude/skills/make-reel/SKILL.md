@@ -14,10 +14,13 @@ same time. Finish a line before starting the next.
 4. **Stop. The author approves the opening and the script.** Show the three best openings. Record and animate nothing before that. `python3 crew/check_script.py <script.md>` must say "Ready to record" first.
 5. **Design:** voice-artist + art-director, then storyboard-artist, then cinematographer
 6. **Make:** animator + sound-designer + caption-designer (+ 3d-artist if needed), then editor
-7. **Check:** quality-checker + audience-critic. Send each problem to the role that can fix it.
+   Use the shared parts in `film/README.md`: a plan in `reel.json`, then `node film/reel.mjs all reels/<reel>`
+7. **Check:** `out/<reel>/final/checks.json` must say `"passed": true`. Then quality-checker + audience-critic. Send each problem to the role that can fix it.
 8. **Package:** post-writer
 9. **Stop. The author approves the reel and its caption.** Post nothing before that.
 10. **Learn:** efficiency-coach
+
+Before and after every step, have the Scorekeeper take a usage reading, if `metrics/README.md` exists.
 
 After every role finishes, log what it used:
 
