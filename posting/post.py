@@ -150,6 +150,10 @@ def fingerprint(folder: Path) -> str:
 
 # ---------- the author's yes ----------
 
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def check(folder: Path) -> dict:
     found = problems(folder)
     if found:
@@ -164,7 +168,7 @@ def approve(folder: Path, words: str, on: list[str]) -> None:
     if not words.strip():
         raise Stop("Quote the author's own words")
     record = {"words": words.strip(), "on": sorted(set(on)), "files": fingerprint(folder),
-              "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+              "at": now()}
     (folder / "approval.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
 
 
@@ -250,7 +254,7 @@ def post_instagram(folder: Path, post: dict, wait: float = 30) -> str:
             raise Stop("Instagram was still working on the video after 10 minutes. Nothing was posted")
         remember(folder, "instagram", state="publishing", container=container)
         media = call("POST", f"{GRAPH}/{me['user_id']}/media_publish", token=token, form={"creation_id": container})[2]["id"]
-        remember(folder, "instagram", state="posted", id=media)
+        remember(folder, "instagram", state="posted", id=media, at=now())
     finally:
         empty()
     link = call("GET", f"{GRAPH}/{media}?fields=permalink", token=token)[2].get("permalink", "")
@@ -296,7 +300,7 @@ def post_youtube(folder: Path, post: dict, private: bool = False, wait: float = 
                     headers={"Content-Type": "video/mp4", "Content-Length": str(size)})[2]
     link = f"https://www.youtube.com/watch?v={made['id']}"
     seen = made.get("status", {}).get("privacyStatus", "unknown")
-    remember(folder, "youtube", state="posted", id=made["id"], link=link, visible=seen)
+    remember(folder, "youtube", state="posted", id=made["id"], link=link, visible=seen, at=now())
     try:
         # A Short only takes a cover once YouTube has finished working on the video.
         for _ in range(40):

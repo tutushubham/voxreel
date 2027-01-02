@@ -104,6 +104,8 @@ def test_instagram_post_carries_the_label_and_cleans_up(reel, web):
     form = next(s[2] for s in web[0] if s[1].endswith("/media"))
     assert form["is_ai_generated"] == "true" and form["caption"] == "Hello #one"
     assert web[0].count("removed") == 1
+    done = p.history(reel)["instagram"]
+    assert (done["id"], done["link"]) == ("M", "https://ig/reel") and done["at"]
     with pytest.raises(p.Stop, match="Already posted"):
         p.post(reel, "instagram")
 

@@ -37,7 +37,8 @@ python3 posting/post.py post out/<reel>/final instagram
 - **No yes, no post.** The yes covers those exact files and places. Changing anything cancels it. Only run
   `approve` after the author really said yes to that post. The tool can't tell if the words are true.
 - **Wrong page.** It asks Instagram and YouTube whose key it has, and stops if it isn't the page in `post.json`.
-- **Posting twice.** `posted.json` remembers. After a half-finished try, it asks for a look at the page first.
+- **Posting twice.** `posted.json` remembers the post's id, link and time. Keep the folder somewhere lasting, because
+  losing that file loses the protection. In the cloud project, post from a copy in the project files. After a half-finished try, it asks for a look at the page first.
 
 ## Good to know
 
