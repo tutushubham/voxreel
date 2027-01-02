@@ -35,7 +35,9 @@ in `.claude/agents/`, and one scorecard.
 - `looks/`: visual styles to start from
 - `check_script.py`: checks a script's length, opening and wording before recording
 - `templates/author-profile.md`: how the author talks and what is off limits. Fill in a copy at `instagram/voice.md`, which stays private
+- `handoff.md`: which jobs go to a bot, which stay in the main chat, and what each costs
 - `log.py`: records and compares what each role used
+- `../metrics/`: the Scorekeeper's tool. Real cost, quality and viewer numbers for each reel, and whether a change helped
 
 To make a reel, ask Claude to use the `creative-team` skill. Ten bots lead the roles above, and
 the skill lists which bot does what. `make-reel` runs the same roles one by one.
