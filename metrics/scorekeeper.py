@@ -403,7 +403,7 @@ def board() -> str:
                      f"<td>{e(c['result'])}</td><td>{e(c['why'])}</td></tr>" for c in changes())
     costs = {r: value(r, "cost_usd") for r in names}
     most = max([c for c in costs.values() if c] or [1])
-    bars = "".join(f'<div class="bar"><span>{e(r)}</span><span><i style="width:{(c or 0) / most * 100:.0f}%"></i></span><b>{_show(c, "${:,.2f}")}</b></div>'
+    bars = "".join(f'<div class="bar"><span>{e(r)}</span><span>{f'<i style="width:{c / most * 100:.0f}%"></i>' if c else ''}</span><b>{_show(c, "${:,.2f}")}</b></div>'
                    for r, c in costs.items())
     template = (Path(__file__).parent / "board.html").read_text(encoding="utf-8")
     for key, text in {"HEAD": "".join(f'<th scope="col">{e(r)}</th>' for r in names), "ROWS": body,
