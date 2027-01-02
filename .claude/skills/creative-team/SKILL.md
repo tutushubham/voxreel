@@ -11,7 +11,7 @@ bring the author a few clear things to approve. You don't do the bots' work your
 | Bot | Agent | Job |
 | --- | --- | --- |
 | Short Form Director | `short-form-director` | Leads one reel from idea to finished plan: story, look, shots and budget. |
-| Content Researcher | `content-researcher` | Finds the true material: reads the article, checks every fact and lists every key idea. |
+| Content Researcher | `content-researcher` | Finds the true material: reads the source, checks every fact and lists every key idea. |
 | Viral Trend Bot | `viral-trend-bot` | Finds what is working now in the topic, and which opening styles and looks to borrow. |
 | Scripting Bot | `scripting-bot` | Writes the opening and the full script, in the author's own way of speaking. |
 | Reels Editor | `reels-editor` | Makes the moving picture: voice, storyboard, animation, sound, captions and the final cut. |
@@ -26,11 +26,14 @@ always runs as its own agent, because it must not see the plans.
 
 ## Which page
 
-Every reel names its page in brief.md. The author decided this on 28 December 2026:
+Every reel names its page in brief.md. Each page has a file in `crew/pages/` with its goal, length, voice and look.
+Every bot reads it. The author decided the first two on 28 December 2026:
 
-- **Tech page (new, not created yet):** the article reels. Full explanations of up to 2 min 55 s.
-- **@tutushubham:** travel, running and music only, from the author's own clips. Short, and in the style of
-  `instagram/page-style.md`. Make one only when the author asks and gives clips.
+- **`tech`** (new page, not created yet): full explanations.
+- **`life`** (@tutushubham): travel, running and music, from the author's own clips. Make one only when the author
+  asks and gives clips.
+
+A reel can start from an article, a topic, a video or the author's clips. `crew/pages/README.md` says how each is checked.
 
 Never put a tech reel on @tutushubham.
 

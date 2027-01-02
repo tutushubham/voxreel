@@ -1,0 +1,12 @@
+{
+  "about": "Tech articles and ideas, explained in full",
+  "instagram": "",
+  "youtube": "",
+  "goal": "Every reel is a complete explanation that stands on its own. It is a tutorial or walkthrough, never a summary, teaser or advert for the source.",
+  "audience": "Everyone in tech, recruiters and experts",
+  "longest_seconds": 175,
+  "voice": "The author's copied voice, with the settings in crew/voice.md",
+  "voice_is_a_copy": true,
+  "look": "Any look in crew/looks/, changed for each reel",
+  "style_guide": ""
+}

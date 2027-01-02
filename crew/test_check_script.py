@@ -1,4 +1,6 @@
-from check_script import FASTEST_PACE, check, seconds, spoken_sentences
+import json
+
+from check_script import FASTEST_PACE, PAGES, check, seconds, spoken_sentences
 
 
 def test_headings_are_not_spoken():
@@ -37,3 +39,14 @@ def test_empty_script_is_not_ready():
 
 def test_a_clean_script_is_ready():
     assert check("My robot rejected my code. So I fixed it.")[0] == []
+
+
+def test_each_page_has_its_own_length():
+    script = "word " * 90 + "."
+    assert check(script, "tech")[0] == []
+    assert any("to fit 0:20" in f for f in check(script, "life")[0])
+
+
+def test_every_page_has_the_same_settings():
+    pages = [json.loads(f.read_text()) for f in PAGES.glob("*.json")]
+    assert len(pages) >= 2 and all(p.keys() == pages[0].keys() for p in pages)

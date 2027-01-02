@@ -8,7 +8,7 @@ in `.claude/agents/`, and one scorecard.
 | Plan | Director | Runs a whole reel: decides the story angle and settles disagreements between roles. |
 | Plan | Producer | Sets the schedule and token budget for a reel, and records what each role used. |
 | Plan | Trend researcher | Finds current web evidence for hooks, styles and sounds before any creative choice. |
-| Plan | Fact-checker | Turns the article into a checked fact sheet, and later checks the script and the finished words on screen. |
+| Plan | Fact-checker | Turns the source into a checked fact sheet, and later checks the script and the finished words on screen. |
 | Write | Scriptwriter | Writes the spoken words for a reel. |
 | Write | Hook writer | Writes and tests the first seven seconds. |
 | Write | Voice artist | Makes the narration in the author's cloned voice. |
@@ -28,6 +28,7 @@ in `.claude/agents/`, and one scorecard.
 ## Files here
 
 - `RULES.md`: the rules every role follows
+- `pages/`: the goal, length, voice and look of each page, and what a reel can start from
 - `evidence.md`: what web research has shown so far, so nobody searches twice
 - `posting.md`: what we know about captions, hashtags and AI labels
 - `lessons.md`: what each reel taught us

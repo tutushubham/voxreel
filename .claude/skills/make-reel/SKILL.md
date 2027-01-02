@@ -1,6 +1,6 @@
 ---
 name: make-reel
-description: Turn one article into a finished vertical reel with the film crew. Use when asked to make, continue or redo a reel.
+description: Turn one article, topic, video or set of clips into a finished vertical reel with the film crew. Use when asked to make, continue or redo a reel.
 ---
 
 # Make a reel
@@ -10,7 +10,7 @@ same time. Finish a line before starting the next.
 
 1. Create `reels/<nn-slug>/`. Read `crew/lessons.md`.
 2. **Plan:** fact-checker + trend-researcher, then director, then producer
-3. **Write:** hook-writer, then scriptwriter, then audience-critic. The critic explains the script back without the article, and says scene by scene whether they would keep watching. Fix every gap and every dull stretch before recording the voice
+3. **Write:** hook-writer, then scriptwriter, then audience-critic. The critic explains the script back without the source, and says scene by scene whether they would keep watching. Fix every gap and every dull stretch before recording the voice
 4. **Stop. The author approves the opening and the script.** Show the three best openings. Record and animate nothing before that. `python3 crew/check_script.py <script.md>` must say "Ready to record" first.
 5. **Design:** voice-artist + art-director, then storyboard-artist, then cinematographer
 6. **Make:** animator + sound-designer + caption-designer (+ 3d-artist if needed), then editor
