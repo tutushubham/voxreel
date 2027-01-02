@@ -15,10 +15,10 @@ scenes:
       title: "How it breaks"
       accent: "coral"
       steps:
-        - "Pick a metric"
-        - "Reward the metric"
-        - "People optimise the metric"
-        - "The metric stops tracking the goal"
+        - { label: "Pick a metric" }
+        - { label: "Reward the metric" }
+        - { label: "People optimise the metric" }
+        - { label: "The metric stops tracking the goal" }
   - visual: comparison
     data:
       title: "Measure versus intent"
@@ -28,7 +28,8 @@ scenes:
         - { input: "Working software", output: "hard to count",      color: "amber" }
   - visual: data-reveal
     data:
-      number: "100%"
+      value: 100
+      suffix: "%"
       label: "of targets can be hit without achieving the goal"
       accent: "coral"
   - visual: principle-card

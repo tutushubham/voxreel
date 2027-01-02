@@ -28,6 +28,8 @@ const PROJECT_PATH = args.project ?? "src/project-render";  // default to single
 // so Motion Canvas's frame loop runs at full speed.
 const browser = await chromium.launch({
   headless: false,
+  // Optional: use an already-installed Chrome instead of Playwright's download.
+  executablePath: process.env.CHROME_PATH || undefined,
   args: [
     "--autoplay-policy=no-user-gesture-required",
     "--disable-background-timer-throttling",

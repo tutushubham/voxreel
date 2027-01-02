@@ -19,12 +19,25 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import { FPS, frameSize } from "./video-format";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const MC_PROJECT = path.join(ROOT, "motion-canvas-project");
 const MC_OUTPUT = path.join(MC_PROJECT, "output");
 const ACTIVE_SCENE_FILE = path.join(MC_PROJECT, "src", "render-scene.tsx");
+
+const RENDER_META = path.join(MC_PROJECT, "src", "project-render.meta");
+
+/** Set Motion Canvas to the reel's frame size and rate before rendering. */
+async function writeRenderSettings(format?: string): Promise<void> {
+  const { width, height } = frameSize(format);
+  const meta = JSON.parse(await fs.readFile(RENDER_META, "utf8"));
+  meta.shared.size = { x: width, y: height };
+  meta.preview.fps = FPS;
+  meta.rendering.fps = FPS;
+  await fs.writeFile(RENDER_META, JSON.stringify(meta, null, 2));
+}
 
 const PORT = 5180;
 
@@ -153,6 +166,9 @@ async function sleep(ms: number): Promise<void> {
 
 /** Drive the running dev server's UI to render the active scene. */
 async function renderActiveScene(outputMp4: string, timeoutMs = 180000): Promise<void> {
+  // A clip left behind by an interrupted run would never count as "new" below.
+  await fs.rm(path.join(MC_OUTPUT, "project-render.mp4"), { force: true });
+
   // Snapshot output dir
   let before = new Set<string>();
   try {
@@ -228,6 +244,8 @@ async function main() {
       `Start it: cd motion-canvas-project && npx vite --port ${PORT}`,
     );
   }
+
+  await writeRenderSettings(script.data.format as string | undefined);
 
   // Per-scene narration durations (from stage 1) — injected into scene data so
   // duration-aware scenes (montage) fill EXACTLY the narration span: no blank

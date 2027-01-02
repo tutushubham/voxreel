@@ -2,12 +2,13 @@
  * Stage 4: HyperFrames render
  *
  * Invokes the HyperFrames CLI on out/<concept>/composition.html
- * and produces out/<concept>/reel.mp4 at 1080x1920, 30fps, MP4 with audio.
+ * and produces out/<concept>/reel.mp4 at 1080x1920, 60fps, MP4 with audio.
  */
 import { spawn } from "node:child_process";
 import path from "node:path";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { FPS } from "./video-format";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -29,7 +30,7 @@ async function main() {
   const args = [
     "hyperframes", "render", outDir,
     "--output", output,
-    "--fps", "30",
+    "--fps", String(FPS),
     "--quality", "high",
     "--format", "mp4",
   ];

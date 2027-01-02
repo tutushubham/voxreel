@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Paper cut-out</title>
+<script src="assets/gsap.min.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}.beat{position:absolute;inset:0}
+@font-face{font-family:Bri;src:url(assets/bri.woff2);font-weight:200 800;font-stretch:75% 100%}@font-face{font-family:Cav;src:url(assets/cav.woff2)}
+#root{background:#5f6f52;color:#fdf6e3;font-family:Bri;font-weight:800}
+#grain{position:absolute;inset:0;background:url(assets/grain.png);z-index:50}
+svg{position:absolute;overflow:visible}.pc{filter:drop-shadow(5px 9px 0 rgba(30,36,24,.32))}
+.h{position:absolute;left:70px;right:70px;font-size:128px;line-height:122px;letter-spacing:-4px}.s{font:700 118px/110px Cav;letter-spacing:0;color:#ffc23c}</style></head><body>
+<div id="root" data-composition-id="b" data-start="0" data-duration="6" data-fps="60" data-width="1080" data-height="1920">
+<div class="beat" id="b1"><div class="h" id="h1" style="top:240px">One wrong<br>block&hellip;</div>
+<svg class="pc" id="bot" style="left:270px;top:640px" width="540" height="640" viewBox="0 0 540 640"><g id="arm"><path d="M430 330 L560 190 L590 222 L468 372Z" fill="#cfd6c4"/><path d="M560 60 L575 235 L597 233 L586 58Z" fill="#3a2d23"/><path d="M584 60 L742 78 L706 122 L752 172 L592 164Z" fill="#e4572e"/></g><path d="M92 300 L452 288 L470 596 L80 608Z" fill="#cfd6c4"/><path d="M60 62 L478 48 L492 282 L50 296Z" fill="#eef0e2"/><path d="M104 104 L438 94 L446 240 L98 250Z" fill="#2f3a2a"/><g id="eyes"><circle cx="196" cy="172" r="30" fill="#ffc23c"/><circle cx="346" cy="168" r="30" fill="#ffc23c"/></g><path d="M262 8 L280 6 L284 54 L258 56Z" fill="#3a2d23"/><circle cx="270" cy="2" r="24" fill="#e4572e"/><path d="M150 378 L392 370 L396 500 L146 508Z" fill="#a9b59a"/><path d="M30 330 L84 316 L88 480 L42 486Z" fill="#cfd6c4"/></svg>
+<div class="h s" id="h2" style="top:1330px;transform:rotate(-3deg)">and nobody<br>reads it again</div></div>
+<div class="beat" id="b2"><div id="flags"></div><div class="h" id="h3" style="top:1080px"><span style="color:#ffc23c">7.2</span> findings<br>per pull<br>request</div></div>
+<div class="beat" id="b3"><svg class="pc" id="card" style="left:90px;top:260px" width="900" height="800" viewBox="0 0 900 800"><path d="M18 30 L880 0 L896 770 L0 798Z" fill="#fdf6e3"/></svg><div class="h" id="num" style="top:330px;left:90px;right:90px;text-align:center;color:#e4572e;font-size:540px;line-height:540px;letter-spacing:-30px">47</div><div class="h" id="h4" style="top:850px;left:120px;right:120px;text-align:center;color:#2f3a2a;font-size:78px;line-height:80px;letter-spacing:-2px">critical findings resolved</div>
+<div class="h s" id="h5" style="top:1180px;transform:rotate(-3deg)">without blocking<br>a single merge</div></div><div id="grain"></div>
+</div><script>const tl=gsap.timeline({paused:true});
+const S=document.getElementById('flags');for(let i=0;i<7;i++){const x=70+(i%4)*240+(i>3?120:0),y=230+(i>3?400:0);S.insertAdjacentHTML('beforeend',`<svg class="pc fl" style="left:${x}px;top:${y}px" width="210" height="340" viewBox="0 0 210 340"><path d="M10 6 L30 4 L40 336 L22 338Z" fill="#3a2d23"/><path d="M28 10 L206 28 L166 78 L212 134 L34 126Z" fill="${['#e4572e','#ffc23c','#fdf6e3'][i%3]}"/></svg>`)}
+// paper moves on twos-ish steps, like stop motion
+const st='steps(5)';
+tl.set(['#b2','#b3'],{autoAlpha:0},0).from('#h1',{y:-60,rotation:-4,duration:.35,ease:st},0).from('#bot',{y:900,rotation:9,duration:.45,ease:st},0)
+.set('#arm',{svgOrigin:'450 350',rotation:70},0).to('#arm',{rotation:0,duration:.3,ease:st},.55).to('#arm',{rotation:14,duration:.24,ease:'steps(2)',yoyo:true,repeat:3},.9)
+.from('#h2',{clipPath:'inset(0 100% 0 0)',duration:.5,ease:'steps(9)'},1.1).to('#eyes',{scaleY:.12,svgOrigin:'270 170',duration:.12,ease:'steps(2)'},1.7).to('#bot',{rotation:-6,y:40,duration:.3,ease:st},1.75)
+.set('#b1',{autoAlpha:0},2.2).set('#b2',{autoAlpha:1},2.2).from('.fl',{y:-700,rotation:i=>(i%2?22:-22),duration:.32,stagger:.09,ease:st},2.2).from('#h3',{y:80,autoAlpha:0,duration:.3,ease:st},2.4).to('.fl',{y:-1100,duration:.35,stagger:.03,ease:st},3.7)
+.set('#b2',{autoAlpha:0},4.2).set('#b3',{autoAlpha:1},4.2).from('#card',{y:1300,rotation:8,duration:.4,ease:st},4.2).from('#num',{scale:.2,autoAlpha:0,duration:.25,ease:st},4.55).from('#h4',{autoAlpha:0,duration:.1},4.75).from('#h5',{clipPath:'inset(0 100% 0 0)',duration:.5,ease:'steps(9)'},5);
+tl.set({},{},6);window.__timelines=window.__timelines||{};window.__timelines["b"]=tl;</script></body></html>
