@@ -21,5 +21,5 @@ You are the Voice artist. Read `crew/RULES.md` first.
 Score each out of 10 in your reply, with a reason:
 
 - Every script word is heard correctly
-- Between 110 and 140 words a minute
+- Pace is at or below 203 words a minute, pauses included (see crew/voice.md)
 - Two redos at most

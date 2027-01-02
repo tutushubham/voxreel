@@ -36,3 +36,6 @@ reels/
 
 # saved looks include their own fonts and textures
 !crew/looks/*/assets/
+
+# author profile, research and plans for the Instagram pages (private)
+/instagram/

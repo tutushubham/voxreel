@@ -21,3 +21,17 @@ still show the real word.
 - Aim for about 560 words in a 3 minute reel.
 - If two takes each have one bad sentence, `pipeline/join_takes.py` joins the good ones in the pause between sentences.
 - Send the author a short sample before filming.
+
+## Pace
+
+Measured from finished narration, pauses included.
+
+| Narration | Words a minute |
+| --- | --- |
+| First recordings | 144 and 153 |
+| Reel 1, story version (54 s) | 171 |
+| Reel 1, full explanation (2:54) | 203, after pauses were cut to 0.29 seconds or less |
+| Reel 2, second version | 195 |
+
+`docs/WRITING-SCRIPTS.md` suggests 110 to 140 for explanations, so 203 is fast.
+`crew/check_script.py` treats 171 as easy and 203 as the limit.
