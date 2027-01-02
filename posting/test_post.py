@@ -135,6 +135,8 @@ def test_youtube_private_test(reel, web):
     p.post(reel, "youtube", private=True)
     body = json.loads(next(s[3] for s in web[0] if "uploadType" in s[1]))
     assert body["status"]["privacyStatus"] == "private"
+    p.post(reel, "youtube")  # a test doesn't count as the real post
+    assert set(p.history(reel)) == {"youtube-test", "youtube"}
 
 
 def test_the_posting_copy_meets_instagrams_limits(reel):

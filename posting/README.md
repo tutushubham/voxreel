@@ -32,6 +32,31 @@ python3 posting/post.py post out/<reel>/final instagram
 
 `post ... youtube --private` uploads a test that nobody else can see. `whoami` tests the keys and posts nothing.
 
+## The calendar
+
+Keep a private folder with two files, outside this public repo. Each reel's own folder sits beside it.
+
+```text
+content/list.csv         reel,title,not_before,source   (in posting order)
+content/settings.json    {"days": ["wed", "sun"], "time": "20:00", "zone": "Asia/Kolkata"}
+reel-1/final/            the reel's files, as above
+```
+
+`source` can be an article, a topic or a video. `not_before` is optional, and keeps a reel from going out before its article.
+
+```bash
+python3 posting/plan.py show content/list.csv   # each reel's day and state, and what is late
+python3 posting/plan.py due content/list.csv    # posts today's approved reel, if its time has come
+```
+
+`due` is for a timer that runs on each posting day. It posts the first approved reel in the list, and at most one reel a
+day. Without an approved reel it posts nothing and says so. If a reel is late, the others move up.
+
+8 pm is a starting point. Buffer's figures favour the evening for
+[Shorts on Wednesday and Sunday](https://buffer.com/library/best-time-to-post-on-youtube/) and for
+[Instagram on Sunday](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram). On Wednesday,
+Instagram does best at noon, with 6 pm next. Change it once the page has its own results.
+
 ## What it guards against
 
 - **No yes, no post.** The yes covers those exact files and places. Changing anything cancels it. Only run

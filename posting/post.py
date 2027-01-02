@@ -284,6 +284,7 @@ def post_youtube(folder: Path, post: dict, private: bool = False, wait: float = 
     wanted = post["channel"].lstrip("@").lower()
     if wanted not in (channel["id"].lower(), channel["handle"].lstrip("@").lower()):
         raise Stop(f"This reel is for {post['channel']}, but the key belongs to {channel['handle'] or channel['id']}")
+    record = "youtube-test" if private else "youtube"
     video = folder / "video-to-post.mp4"
     size = video.stat().st_size
     # No AI label: YouTube says a copy of your own voice doesn't need one.
@@ -294,13 +295,13 @@ def post_youtube(folder: Path, post: dict, private: bool = False, wait: float = 
                       data=json.dumps(about).encode(), headers={"Content-Type": "application/json; charset=UTF-8",
                                                                 "X-Upload-Content-Length": str(size),
                                                                 "X-Upload-Content-Type": "video/mp4"})
-    remember(folder, "youtube", state="publishing")
+    remember(folder, record, state="publishing")
     with video.open("rb") as f:
         made = call("PUT", head["Location"], token=token, data=f,
                     headers={"Content-Type": "video/mp4", "Content-Length": str(size)})[2]
     link = f"https://www.youtube.com/watch?v={made['id']}"
     seen = made.get("status", {}).get("privacyStatus", "unknown")
-    remember(folder, "youtube", state="posted", id=made["id"], link=link, visible=seen, at=now())
+    remember(folder, record, state="posted", id=made["id"], link=link, visible=seen, at=now())
     try:
         # A Short only takes a cover once YouTube has finished working on the video.
         for _ in range(40):
@@ -322,7 +323,7 @@ def post(folder: Path, platform: str, private: bool = False) -> str:
         raise Stop("Only YouTube can take a private test")
     details = check(folder)
     require_yes(folder, platform)
-    before = history(folder).get(platform, {}).get("state")
+    before = None if private else history(folder).get(platform, {}).get("state")
     if before == "posted":
         raise Stop(f"Already posted on {platform}: {history(folder)[platform].get('link')}")
     if before:
