@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Reel scoreboard</title>
+<meta name="claude:search" content="A scoreboard that compares every reel side by side: cost, tokens, time, checks, the author's verdict, and viewers on Instagram and YouTube. It also lists each change tried on the pipeline and whether the numbers kept or undid it. White tables with a yellow cost chart.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f2f4f6);--soft:light-dark(#5b6670,#a3adb6);--line:light-dark(#d9dee2,#2c343b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header{background:#ffd84a;color:#101418}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px}h2{font-size:24px;margin:0 0 12px}p{max-width:65ch;margin:0 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 7em;gap:12px;align-items:center;padding:6px 0;font-weight:700}
+.bar i{display:block;height:26px;background:#101418;min-width:2px}.bar b{text-align:right}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;min-width:8em}
+.none{color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6em;font-size:14px}}
+</style></head><body>
+<header><h1>Reel scoreboard</h1><p>Updated <!--DATE-->. Cost is an estimate at list prices, not a bill.</p><!--BARS--></header>
+<section><h2>Every reel</h2><div class="scroll"><table><thead><tr><th scope="col">Number</th><!--HEAD--></tr></thead><tbody><!--ROWS--></tbody></table></div></section>
+<section><h2>Changes tried</h2><p>A change stays only if its number improves and the video is still accepted.</p><div class="scroll"><table><thead><tr><th scope="col">Change</th><th scope="col">Judged by</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead><tbody><!--CHANGES--></tbody></table></div></section>
+<section><h2>Where the cost went</h2><div class="scroll"><table><thead><tr><th scope="col">Step</th><th scope="col">Cost</th><th scope="col">Tokens</th><th scope="col">Minutes</th></tr></thead><tbody><!--STEPS--></tbody></table></div></section>
+</body></html>
