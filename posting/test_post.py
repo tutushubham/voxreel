@@ -1,4 +1,5 @@
 """No test here talks to Instagram, YouTube or GitHub."""
+import hashlib
 import json
 import subprocess
 
@@ -22,7 +23,7 @@ def reel(tmp_path, clip):
     (d / "video.mp4").write_bytes(clip)
     (d / "cover.jpg").write_bytes(b"jpeg")
     (d / "caption.txt").write_text("Hello #one")
-    (d / "checks.json").write_text('{"passed": true}')
+    (d / "checks.json").write_text(json.dumps({"passed": True, "video_sha256": hashlib.sha256(clip).hexdigest()}))
     (d / "post.json").write_text(json.dumps({"page": "@tech", "channel": "@techtube", "title": "T", "voice_is_a_copy": True}))
     return d
 
@@ -96,6 +97,15 @@ def test_failed_checks_stop_it(reel):
     (reel / "checks.json").write_text('{"passed": "true"}')
     with pytest.raises(p.Stop, match="passed its checks"):
         p.approve(reel, "yes", ["youtube"])
+
+
+def test_checks_must_be_about_this_video(reel, web):
+    p.approve(reel, "yes", ["youtube"])
+    with (reel / "video.mp4").open("ab") as f:
+        f.write(b"changed")
+    with pytest.raises(p.Stop, match="different video"):
+        p.post(reel, "youtube")
+    assert web[0] == []
 
 
 def test_instagram_post_carries_the_label_and_cleans_up(reel, web):

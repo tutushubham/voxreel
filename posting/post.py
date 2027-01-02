@@ -90,8 +90,11 @@ def problems(folder: Path) -> list[str]:
             found.append(f"{name} is missing")
     if found:
         return found
-    if _json(folder / "checks.json").get("passed") is not True:
+    checks = _json(folder / "checks.json")
+    if checks.get("passed") is not True:
         found.append("checks.json doesn't say the video passed its checks")
+    if checks.get("video_sha256") != hashlib.sha256((folder / "video.mp4").read_bytes()).hexdigest():
+        found.append("checks.json is about a different video. Run the checks again")
     post = _json(folder / "post.json")
     for key in ("page", "channel", "title"):
         if not str(post.get(key, "")).strip():

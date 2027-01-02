@@ -6,7 +6,7 @@ Sends a finished reel to Instagram and YouTube. It refuses to post without the a
 
 | File | What it is |
 | --- | --- |
-| `video.mp4`, `cover.jpg`, `checks.json` | Made by the film step. `checks.json` must say `"passed": true` |
+| `video.mp4`, `cover.jpg`, `checks.json` | Made by the film step. `checks.json` must say `"passed": true`, with the `video_sha256` of this exact video |
 | `caption.txt` | Used on both Instagram and YouTube |
 | `post.json` | Where it goes, as below |
 
