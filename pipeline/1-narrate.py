@@ -101,12 +101,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script", help="path to scripts/<concept>.md")
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda", "mps"])
-    ap.add_argument("--cfg-weight", type=float, default=0.5, dest="cfg_weight",
-                    help="how closely to follow the reference voice (default 0.5; 0 crashes)")
-    ap.add_argument("--exaggeration", type=float, default=0.35,
-                    help="emotional intensity (default 0.35)")
-    ap.add_argument("--temperature", type=float, default=0.55,
-                    help="lower = steadier, more even speech (default 0.55)")
+    ap.add_argument("--cfg-weight", type=float, default=0.4, dest="cfg_weight",
+                    help="how closely to follow the reference voice (default 0.4; 0 crashes)")
+    ap.add_argument("--exaggeration", type=float, default=0.5,
+                    help="emotional intensity (default 0.5)")
+    ap.add_argument("--temperature", type=float, default=0.75,
+                    help="lower = steadier, more even speech (default 0.75)")
     ap.add_argument("--takes", type=int, default=3,
                     help="record a scene up to this many times if words come out wrong (default 3)")
     args = ap.parse_args()
